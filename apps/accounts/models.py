@@ -94,6 +94,29 @@ class User(AbstractUser):
         return timezone.now() - self.last_seen <= timedelta(minutes=5)
 
 
+class FaceSample(models.Model):
+    """Hodimning qo'shimcha yuz namunalari (aniqlikni oshirish uchun).
+
+    Har xil burchak/yorug'likdagi bir nechta rasm taqqoslashni mustahkamlaydi.
+    """
+
+    user = models.ForeignKey(
+        "User",
+        verbose_name="Hodim",
+        on_delete=models.CASCADE,
+        related_name="face_samples",
+    )
+    image = models.ImageField("Yuz namunasi", upload_to="reference_faces/samples/")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Yuz namunasi"
+        verbose_name_plural = "Yuz namunalari (qo'shimcha)"
+
+    def __str__(self):
+        return f"{self.user} — namuna #{self.pk}"
+
+
 class BalanceTransaction(models.Model):
     """Balans tarixi (profil sahifasidagi 'Bajarilgan ishlar' / +2000 yozuvlari)."""
 

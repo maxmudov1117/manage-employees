@@ -147,8 +147,13 @@ REST_FRAMEWORK = {
 # Face recognition (OpenCV SFace)
 # ---------------------------------------------------------------------------
 FACE_RECOGNITION_ENABLED = env_bool("FACE_RECOGNITION_ENABLED", True)
-# Bir xil shaxs uchun kosinus chegarasi (yuqori = qattiqroq). OpenCV: 0.363
+# Bir xil shaxs uchun kosinus chegarasi (yuqori = qattiqroq). OpenCV std 0.363.
+# Pastroq (0.30-0.34) qulayroq taniydi (davomat uchun mos). Juda past = xato qabul.
 FACE_MATCH_COSINE_THRESHOLD = float(env("FACE_MATCH_COSINE_THRESHOLD", "0.363"))
+# YuNet aniqlash chegarasi (past = qiyin sharoitда ham yuz topadi)
+FACE_DETECT_SCORE = float(env("FACE_DETECT_SCORE", "0.6"))
+# Aniqlash uchun rasm maksimal tomoni (px)
+FACE_MAX_SIDE = int(env("FACE_MAX_SIDE", "1024"))
 # Reference rasmi yo'q hodimni qabul qilaveramizmi (True) yoki rad etamizmi (False)
 FACE_ALLOW_WITHOUT_REFERENCE = env_bool("FACE_ALLOW_WITHOUT_REFERENCE", True)
 
@@ -266,3 +271,19 @@ if _cors_origins:
     CORS_ALLOWED_ORIGINS = _cors_origins.split(",")
 else:
     CORS_ALLOW_ALL_ORIGINS = True
+
+
+# CSRF — admin panel POST uchun (DEBUG=False da kerak).
+# DJANGO_CSRF_TRUSTED_ORIGINS berilsa o'sha; bo'lmasa ALLOWED_HOSTS dan tuziladi.
+_csrf = env("DJANGO_CSRF_TRUSTED_ORIGINS")
+if _csrf:
+    CSRF_TRUSTED_ORIGINS = _csrf.split(",")
+else:
+    CSRF_TRUSTED_ORIGINS = []
+    for _h in ALLOWED_HOSTS:
+        _h = _h.strip()
+        if _h and _h != "*":
+            CSRF_TRUSTED_ORIGINS += [f"http://{_h}", f"https://{_h}"]
+
+# nginx proxy ortida HTTPS ni to'g'ri aniqlash uchun
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

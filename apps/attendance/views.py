@@ -18,6 +18,7 @@ from .utils import check_geofence
 _FACE_REASON_MESSAGES = {
     "no_face_in_submitted": "Rasmdan yuzingiz aniqlanmadi. Yorug' joyda qaytadan urinib ko'ring.",
     "no_face_in_reference": "Bazadagi namuna rasmда yuz aniqlanmadi. Admin bilan bog'laning.",
+    "no_valid_reference": "Bazadagi namuna rasmlarда yuz aniqlanmadi. Admin yaxshi rasm qo'shsin.",
     "bad_submitted_image": "Rasm o'qib bo'lmadi. Qaytadan urinib ko'ring.",
     "bad_reference_image": "Bazadagi namuna rasm buzuq. Admin bilan bog'laning.",
 }
@@ -73,10 +74,16 @@ class AttendanceSubmitView(APIView):
         # --- Yuzni taqqoslash (Face ID) ---
         image_file = data["image"]
         match_percentage = None
-        if face.is_available() and user.reference_image:
+        # Barcha namunalar: asosiy reference + qo'shimcha namunalar
+        references = []
+        if user.reference_image:
+            references.append(user.reference_image.path)
+        references += [s.image.path for s in user.face_samples.all()]
+
+        if face.is_available() and references:
             image_bytes = image_file.read()
             image_file.seek(0)  # saqlash uchun fayl ko'rsatkichini qaytaramiz
-            result = face.compare_faces(image_bytes, user.reference_image.path)
+            result = face.compare_best(image_bytes, references)
             if not result["ok"]:
                 # Texnik xato yoki yuz topilmadi — rad etamiz, saqlamaymiz
                 msg = _FACE_REASON_MESSAGES.get(
@@ -94,7 +101,7 @@ class AttendanceSubmitView(APIView):
                         "similarity": result["similarity"],
                     },
                 )
-        elif user.reference_image is None or not user.reference_image:
+        elif not references:
             # Namuna rasm yo'q — sozlamaga qarab qabul qilamiz yoki rad etamiz
             if not settings.FACE_ALLOW_WITHOUT_REFERENCE:
                 return error(

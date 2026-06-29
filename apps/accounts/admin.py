@@ -2,8 +2,22 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from import_export.admin import ImportExportModelAdmin
 
-from .models import Branch, BalanceTransaction, User
+from django.utils.html import format_html
+
+from .models import Branch, BalanceTransaction, FaceSample, User
 from .resources import UserResource
+
+
+class FaceSampleInline(admin.TabularInline):
+    model = FaceSample
+    extra = 1
+    readonly_fields = ("preview",)
+
+    @admin.display(description="Ko'rinishi")
+    def preview(self, obj):
+        if obj.image:
+            return format_html('<img src="{}" style="height:80px;border-radius:6px"/>', obj.image.url)
+        return "—"
 
 
 @admin.register(Branch)
@@ -15,6 +29,7 @@ class BranchAdmin(admin.ModelAdmin):
 @admin.register(User)
 class UserAdmin(ImportExportModelAdmin, BaseUserAdmin):
     resource_class = UserResource
+    inlines = [FaceSampleInline]
     list_display = (
         "username",
         "get_full_name",
