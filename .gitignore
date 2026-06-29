@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+.env
+.venv/
+venv/
+/media/
+/staticfiles/
+.DS_Store
+# Face ID modellari (katta, alohida yuklab olinadi — README'ga qarang)
+/models/face/*.onnx

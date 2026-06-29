@@ -1,0 +1,108 @@
+/* Shefmat admin — minimalistik oq fon */
+
+:root {
+  --shef-border: #ececec;
+  --shef-muted: #6b7280;
+}
+
+/* Umumiy oq fon */
+body,
+.wrapper,
+.content-wrapper,
+.main-sidebar,
+.main-header.navbar {
+  background-color: #ffffff !important;
+}
+
+/* Yumshoq matn rangi */
+body {
+  color: #1f2937;
+}
+
+/* Navbar — yengil chiziq, soyasiz */
+.main-header.navbar {
+  border-bottom: 1px solid var(--shef-border) !important;
+  box-shadow: none !important;
+}
+
+/* Yon menyu — oq, o'ng tomonda nozik chiziq, soyasiz */
+.main-sidebar {
+  border-right: 1px solid var(--shef-border) !important;
+  box-shadow: none !important;
+}
+.main-sidebar .brand-link {
+  border-bottom: 1px solid var(--shef-border) !important;
+  font-weight: 600;
+}
+.sidebar .nav-link {
+  border-radius: 8px;
+  margin: 1px 8px;
+  color: #374151 !important;
+}
+.sidebar .nav-link.active {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+  box-shadow: none !important;
+}
+.sidebar .nav-link:hover {
+  background-color: #f8f9fa !important;
+}
+
+/* Kartochkalar — soyasiz, nozik chegara, tekis */
+.card,
+.small-box,
+.info-box {
+  box-shadow: none !important;
+  border: 1px solid var(--shef-border) !important;
+  border-radius: 10px !important;
+}
+.card-header {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid var(--shef-border) !important;
+  font-weight: 600;
+}
+
+/* Jadval — tekis, yengil chiziqlar */
+.table thead th {
+  border-top: none;
+  border-bottom: 1px solid var(--shef-border);
+  color: var(--shef-muted);
+  font-weight: 600;
+  text-transform: none;
+}
+.table td,
+.table th {
+  border-top: 1px solid #f3f4f6;
+}
+
+/* Tugmalar — minimal, kichik radius */
+.btn {
+  border-radius: 8px;
+  box-shadow: none !important;
+}
+
+/* Inputlar — yumshoq */
+.form-control,
+.select2-container--default .select2-selection {
+  border-radius: 8px;
+  border-color: var(--shef-border);
+}
+
+/* Breadcrumb / footer yengil */
+.breadcrumb {
+  background: transparent;
+}
+.main-footer {
+  background-color: #ffffff !important;
+  border-top: 1px solid var(--shef-border);
+  color: var(--shef-muted);
+}
+
+/* Login sahifa — sodda, markazda, oq */
+.login-page,
+.login-page .login-box .card {
+  background-color: #ffffff !important;
+}
+.login-logo a {
+  font-weight: 600;
+}

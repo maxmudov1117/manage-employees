@@ -1,0 +1,12 @@
+Django==5.2.15
+djangorestframework==3.17.1
+djangorestframework-simplejwt==5.5.1
+django-cors-headers==4.9.0
+Pillow==11.3.0
+openpyxl==3.1.5
+drf-yasg==1.21.15
+django-jazzmin==3.0.5
+django-import-export[xlsx]==4.4.1
+opencv-contrib-python==4.13.0.92  # Face ID: YuNet + SFace (dlib shart emas)
+# Postgresga o'tganda quyidagini oching:
+# psycopg[binary]==3.2.3
